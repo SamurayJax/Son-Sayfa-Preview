@@ -1,14 +1,280 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Son Sayfa | Proje Tanıtımı</title><style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#101827;color:#e9e6df;font:16px/1.65 system-ui,sans-serif}a{color:#e1c58b}header,main,footer{max-width:1100px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}nav{display:flex;gap:18px;flex-wrap:wrap}nav a{text-decoration:none}h1,h2,h3{line-height:1.2}h1{font:clamp(42px,8vw,82px)/1.05 Georgia,serif;margin:20px 0;color:#f4e7cb}h2{font:36px Georgia,serif;color:#f4e7cb}h3{color:#e1c58b}p{max-width:75ch}section{padding:38px 0;border-bottom:1px solid #354052}.hero{padding:70px 0}.eyebrow{letter-spacing:.18em;color:#e1c58b;font-size:12px;font-weight:bold}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.card{background:#1b2638;border:1px solid #354052;border-radius:16px;padding:22px}.btn,button{display:inline-block;border:1px solid #d7bc83;border-radius:8px;padding:11px 17px;background:#d7bc83;color:#101827;font:inherit;font-weight:650;text-decoration:none;cursor:pointer;margin:4px 2px}button.secondary{background:transparent;color:inherit}button:disabled{opacity:.4;cursor:default}button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}.book{background:#f3e8d0;color:#352b23;border-radius:5px 18px 18px 5px;box-shadow:8px 8px 0 #a98d61,12px 12px 0 #65543b;min-height:280px;padding:35px;margin:15px 12px 24px 0;transform-origin:left center}.book h3{color:#72562f;font:28px Georgia,serif}.book p{font:20px/1.6 Georgia,serif}.book.turn{animation:turn .35s ease}@keyframes turn{from{transform:perspective(900px) rotateY(-22deg);opacity:.4}to{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}.muted{color:#b5c0cf;font-size:14px}.flow{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.flow span{background:#26354a;border:1px solid #53617a;padding:12px;border-radius:8px}.stats{font-size:32px;color:#e1c58b}dialog{background:#1b2638;color:#fff;border:1px solid #d7bc83;border-radius:12px;max-width:90vw;padding:24px}dialog::backdrop{background:#0009}select{padding:10px;max-width:100%;font:inherit}footer{color:#b5c0cf}@media print{body{background:white;color:black}header,footer,section:not(#demo),#demo>h2,#demo>.muted,.controls,dialog{display:none!important}.book{box-shadow:none;background:white;color:black}.book h3{color:black}#printbook{display:block!important}#book{display:none!important}}
-</style></head><body><header><strong class="eyebrow">SON SAYFA</strong><nav><a href="#ozellikler">Özellikler</a><a href="#demo">Demo</a><a href="#mimari">Mimari</a><a href="#plan">Plan</a></nav></header><main>
-<section class="hero"><div class="eyebrow">DİJİTAL MEZUNİYET YILLIĞI · PROJE ÖNERİSİ</div><h1>Bir mezuniyet.<br>Binlerce hatıra.</h1><p style="color:#e1c58b;font-size:22px">Hatıralar sizde, gelenek okulda kalır.</p><p>Öğrencilerin birbirlerine bıraktığı kişisel hatıralar mezuniyet gecesi açılır. Her öğrenci kendi kitabını saklar; okul gelecek yıllarda aynı sistemi yeniden kullanır.</p><a class="btn" href="#demo">Anı kitabını dene</a><p class="muted">Bu site bir sunum prototipidir. Gerçek hesap, veri, güvenlik veya sunucu bağlantısı yoktur.</p></section>
-<section id="ozellikler"><h2>Nasıl çalışır?</h2><div class="grid"><article class="card"><h3>01 · Hazırlık</h3>Öğretmen sınıfları ve kişiye özel giriş kodlarını oluşturur. Öğrenciler imzalı mesaj ve izinli fotoğraf gönderir.</article><article class="card"><h3>02 · Gece yarısı</h3>Mezuniyet gecesi 00.00'da sunucu zamanına göre kişisel kitap açılır.</article><article class="card"><h3>03 · Hatıralar</h3>Sayfaları çevir, göndereni gör, istenmeyen mesajı sil veya şikâyet et.</article><article class="card"><h3>04 · Kalıcı hatıra</h3>Kitabını PDF olarak indir. 30 gün sonunda kişisel veriler imha edilir; istisnalar okul politikasına tabidir.</article></div></section>
-<section id="demo"><h2>Kişisel kitap demosu</h2><p class="muted">Tüm isimler ve mesajlar kurgusaldır. Açılış ve silme süreleri tarayıcıda simüle edilir.</p><div id="lock" class="card"><h3>Kitabın henüz kilitli</h3><p>Gerçek sistemde mezuniyet gecesi 00.00 beklenir.</p><button id="unlock">Gece yarısını simüle et</button></div><div id="opened" hidden><p id="count" aria-live="off"></p><div id="book" class="book" aria-live="polite"></div><div id="printbook" style="display:none"></div><div class="controls"><button class="secondary" id="prev">← Önceki</button><button class="secondary" id="next">Sonraki →</button><button class="secondary" id="remove">Hatırayı sil</button><button id="pdf">PDF / Yazdır</button><p id="notice" role="status"></p><button id="undo" hidden>Son silineni geri al</button></div></div></section>
-<section><h2>Öğretmen paneli</h2><p class="muted">Temsili yönetim ekranı, gerçek veri veya yönetim yetkisi içermez.</p><div class="grid"><div class="card"><div class="stats">120</div>Örnek öğrenci</div><div class="card"><div class="stats">4</div>Örnek sınıf</div><div class="card"><div class="stats" id="reports">0</div>Demo şikâyeti</div></div><div class="card" style="margin-top:16px"><h3>Yönetim işlevleri</h3>Dönem oluşturma · Öğrenci aktarımı · Kod yenileme · Açılış tarihi · Şikâyet inceleme · İmha raporu<p class="muted">Öğretmen yalnızca şikâyet edilen gerekli içeriği inceleyebilir; tüm özel kitapları okuyamaz.</p></div></section>
-<section id="mimari"><h2>Teknik mimari</h2><p>Okul sunucusunda çalışacak modüler monolit. Mevcut okul verilerinden izole proje veritabanı.</p><div class="flow"><span>Öğrenci / Öğretmen</span> → <span>Nginx + HTTPS</span> → <span>Next.js</span> → <span>NestJS API</span></div><div class="flow" style="margin-top:12px"><span>API</span> → <span>PostgreSQL</span> + <span>Özel medya</span> + <span>PDF / imha işçisi</span></div><div class="grid" style="margin-top:20px"><article class="card"><h3>Güvenlik</h3>Sunucu tarafı yetkilendirme, kişisel erişim, dönem izolasyonu, güvenli giriş kodları ve fotoğraf kontrolü.</article><article class="card"><h3>Veri yaşam döngüsü</h3>00.00 açılış → 30 gün erişim → otomatik imha. Yedek ve şikâyet istisnaları ayrı sürelerle yönetilir.</article><article class="card"><h3>Kurulum</h3>Docker Compose, HTTPS, ayrı veritabanı, bakım ve güvenlik testleri. Altyapı okul onayıyla kesinleşir.</article></div></section>
-<section id="plan"><h2>Geliştirme planı</h2><div class="grid"><div class="card">1. Okul onayı ve altyapı</div><div class="card">2. Hesaplar ve dönem yönetimi</div><div class="card">3. Mesajlar ve zaman kilidi</div><div class="card">4. Kitap ve moderasyon</div><div class="card">5. PDF ve otomatik imha</div><div class="card">6. Test, pilot ve teslim</div></div><p class="muted">Mevcut durum: teknik tasarım ve tanıtım prototipi. Üretim uygulaması henüz geliştirilmedi.</p></section></main><footer>SON SAYFA · Kurucu ekip bilgileri okul onayıyla eklenecek. <br>Hatıralar sizde, gelenek okulda kalır.</footer>
-<dialog id="confirm"><h3>Hatırayı silmek istiyor musun?</h3><p>24 saat içinde geri alabilirsin. Şikâyet ederek de silebilirsin.</p><label for="reason">Şikâyet nedeni</label><br><select id="reason"><option>Hakaret veya küfür</option><option>Zorbalık</option><option>İzinsiz fotoğraf</option><option>Taciz veya tehdit</option><option>Diğer</option></select><p><button id="only">Yalnızca sil</button><button id="report">Şikâyet et ve sil</button><button class="secondary" id="cancel">Vazgeç</button></p></dialog>
-<script>
-const $=id=>document.getElementById(id);const pages=[{name:'Deniz Kaya · 12-A',body:'Dört yılın en güzel yanı beraber biriktirdiğimiz anılardı. Yolun açık olsun!'},{name:'Ece Yıldız · 12-B',body:'Kantin sohbetlerini ve sınav öncesi telaşlarımızı unutmayacağım. Başarılar!'},{name:'Örnek öğretmen',body:'Merakınızı ve öğrenme isteğinizi hiç kaybetmeyin. Gelecek sizin.'}];let hidden=new Map(),i=0,reportCount=0,openedAt=0;function visible(){return pages.map((p,n)=>({...p,n})).filter(p=>!hidden.has(p.n))}function render(){const v=visible();i=Math.max(0,Math.min(i,v.length-1));const p=v[i];$('book').replaceChildren();const h=document.createElement('h3'),b=document.createElement('p'),s=document.createElement('small');h.textContent=p?p.name:'Kitabın boş';b.textContent=p?p.body:'Gizlenen hatıraları geri alabilirsin.';s.textContent=p?'Sayfa '+(i+1)+' / '+v.length:'';$('book').append(h,b,s);$('book').classList.remove('turn');void $('book').offsetWidth;$('book').classList.add('turn');$('prev').disabled=i===0;$('next').disabled=i>=v.length-1;$('remove').disabled=!p;$('undo').hidden=![...hidden.values()].some(t=>Date.now()-t<86400000)}$('unlock').onclick=()=>{$('lock').hidden=true;$('opened').hidden=false;openedAt=Date.now();render();tick()};$('prev').onclick=()=>{i--;render()};$('next').onclick=()=>{i++;render()};$('remove').onclick=()=>$('confirm').showModal();$('cancel').onclick=()=>$('confirm').close();function remove(report){const p=visible()[i];if(!p)return;hidden.set(p.n,Date.now());if(report){$('reports').textContent=++reportCount}$('confirm').close();$('notice').textContent=report?'Hatıra gizlendi; demo şikâyeti: '+$('reason').value:'Hatıra gizlendi. 24 saat içinde geri alınabilir.';render()}$('only').onclick=()=>remove(false);$('report').onclick=()=>remove(true);$('undo').onclick=()=>{const a=[...hidden.entries()].filter(x=>Date.now()-x[1]<86400000);if(!a.length)return;hidden.delete(a[a.length-1][0]);$('notice').textContent='Hatıra geri alındı. Varsa şikâyet iptal edilmedi.';render()};$('pdf').onclick=()=>{const root=$('printbook');root.replaceChildren();const h=document.createElement('h1');h.textContent='Son Sayfa · Örnek Anı Kitabı';root.append(h);visible().forEach(p=>{const a=document.createElement('h3'),b=document.createElement('p');a.textContent=p.name;b.textContent=p.body;root.append(a,b)});window.print()};function tick(){if(!openedAt)return;const s=Math.max(0,2592000-Math.floor((Date.now()-openedAt)/1000));$('count').textContent='Demo imha sayacı: '+Math.floor(s/86400)+' gün '+Math.floor(s%86400/3600)+' saat '+Math.floor(s%3600/60)+' dakika '+s%60+' saniye';if(!s){$('opened').hidden=true;$('lock').hidden=false;$('lock').textContent='Demo süresi sona erdi.'}}setInterval(tick,1000);
-</script></body></html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Son Sayfa | Hatıralar sizde, gelenek okulda kalır</title>
+<meta name="description" content="Son Sayfa: lise mezuniyeti için imzalı hatıralar, gece yarısı açılan kişisel kitap ve 30 gün sonra imha. Ön yüz prototipi ve okul tanıtımı.">
+<link rel="stylesheet" href="assets/css/temel.css">
+<link rel="stylesheet" href="assets/css/tanitim.css">
+</head>
+<body class="tn-govde">
+<a class="tn-atla" href="#icerik">İçeriğe geç</a>
+<header class="tn-ust">
+  <a class="tn-marka" href="#icerik">Son Sayfa</a>
+  <nav aria-label="Sayfa içi">
+    <a href="#hikaye">Nasıl işler</a>
+    <a href="#sorular">Okulun soruları</a>
+    <a href="#mimari">Mimari</a>
+    <a href="#yol">Yol haritası</a>
+    <a href="#durum">Durum</a>
+  </nav>
+</header>
+
+<main id="icerik" tabindex="-1">
+
+<section class="tn-kapak" aria-labelledby="tn-baslik">
+  <div class="tn-kapak-ic">
+    <div class="tn-kapak-yazi">
+      <div class="etiket tn-etiket">
+        <h1 id="tn-baslik">Son Sayfa</h1>
+        <p class="tn-slogan">Hatıralar sizde, gelenek okulda kalır.</p>
+      </div>
+      <p class="tn-giris">Mezun olacak öğrenciler birbirine imzalı mesaj ve fotoğraf bırakır. Mezuniyet gecesi 00.00'da herkesin anı kitabı açılır. 30 gün sonra kitaplar kapanır, dönemin verileri imha edilir.</p>
+      <div class="tn-dugmeler">
+        <a class="dugme tn-dugme-acik" href="uygulama.html#/giris">Öğrenci olarak gez</a>
+        <a class="dugme tn-dugme-cizgi" href="uygulama.html#/panel">Öğretmen panelini aç</a>
+      </div>
+      <p class="tn-not-acik">Ön yüz prototipi. Adlar ve mesajlar kurgusal.</p>
+    </div>
+
+    <figure class="tn-sonsayfa defter">
+      <figcaption class="sr">Mira'nın defterinin son sayfası. Arkadaşları kurgusal notlar yazmış, kenarlara çizimler yapmış.</figcaption>
+      <blockquote class="tn-yazi tn-y1"><p>Mira, ilk gün yanlış sınıfa girip benim yanıma oturmuştun. İyi ki yanlış girmişsin.</p><footer>Deniz Kaya, 12-A</footer></blockquote>
+      <blockquote class="tn-yazi tn-y2"><p>Gezide otobüsü senin yüzünden kaçırıyorduk. Hâlâ gülüyorum.</p><footer>Baran Uçar, 12-C</footer></blockquote>
+      <blockquote class="tn-yazi tn-y3"><p>Kalemin hâlâ bende. Uğurlu çıktı, vermiyorum.</p><footer>Zeynep Akın, 12-A</footer></blockquote>
+      <blockquote class="tn-yazi tn-y4"><p>Üniversitede de bana tost ısmarlayacaksın, unutma!</p><footer>Ece Yıldız, 12-B</footer></blockquote>
+      <span class="tn-cizim tn-bant" data-cizim="kantin"></span>
+      <svg class="tn-karalama tn-sos" viewBox="0 0 120 120" aria-hidden="true"><path d="M42 8 40 112M80 9l1 103M8 41l104-2M9 79l103 1"/><path class="tn-kirmizi" d="m15 15 17 16m0-17L14 32M53 53l16 15m0-16L52 69M91 90l16 16m0-17L90 107M6 5l110 111"/><ellipse cx="98" cy="22" rx="10" ry="9"/><ellipse cx="23" cy="60" rx="9" ry="10"/><ellipse cx="60" cy="97" rx="10" ry="9"/></svg>
+      <svg class="tn-karalama tn-yildiz" viewBox="0 0 80 80" aria-hidden="true"><path d="m16 72 23-64 24 63L6 32l67-2Z"/></svg>
+    </figure>
+  </div>
+</section>
+
+<div class="tn-hikaye" id="hikaye">
+
+<section class="tn-adim tn-a1" aria-labelledby="tn-h1">
+  <div class="tn-metin">
+    <h2 id="tn-h1">Öğretmen hazırlar</h2>
+    <p class="tn-vakit">Mezuniyetten haftalar önce</p>
+    <p>Dönemi açar, öğrenci listesini CSV dosyasından aktarır ve açılış gecesini seçer. Her öğrenci için rastgele bir giriş kodu oluşur. Öğrenci kodunu ilk girişte kendi parolasıyla değiştirir, kaybederse öğretmen yenisini verir.</p>
+    <p>Gelecek yıl aynı ekrandan yeni dönem açılır. Yazılımı değiştirmek gerekmez.</p>
+    <p class="tn-git"><a href="uygulama.html#/panel">Öğretmen panelini demoda gör</a></p>
+  </div>
+  <figure class="tn-kesit tn-panel">
+    <div class="tn-panel-ust"><b>Son Sayfa</b><span>Yeni dönem</span></div>
+    <div class="tn-panel-ic">
+      <dl class="tn-form">
+        <div><dt>Dönem</dt><dd>2026–2027</dd></div>
+        <div><dt>Açılış</dt><dd>12 Haziran 2027, 00.00</dd></div>
+        <div><dt>Saat dilimi</dt><dd>Türkiye saati</dd></div>
+        <div><dt>Sınıflar</dt><dd>12-A, 12-B, 12-C, 12-D</dd></div>
+      </dl>
+      <table class="tn-liste">
+        <thead><tr><th scope="col">Öğrenci</th><th scope="col">Sınıf</th><th scope="col">Kod</th></tr></thead>
+        <tbody>
+          <tr><td>Mira Solmaz</td><td>12-A</td><td>ÖRNEK-1001</td></tr>
+          <tr><td>Deniz Kaya</td><td>12-A</td><td>ÖRNEK-1002</td></tr>
+          <tr><td>Ece Yıldız</td><td>12-B</td><td>ÖRNEK-1005</td></tr>
+          <tr><td>Baran Uçar</td><td>12-C</td><td>ÖRNEK-1008</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figcaption>Dönem hazırlığından kesit, kurgusal liste</figcaption>
+  </figure>
+</section>
+
+<section class="tn-adim tn-a2" aria-labelledby="tn-h2">
+  <div class="tn-metin">
+    <h2 id="tn-h2">Öğrenciler yazar</h2>
+    <p class="tn-vakit">Açılışa 12 gün var</p>
+    <p>Sınıfı seçersin, arkadaşını seçersin, yazarsın. İstersen izinli bir fotoğraf eklersin. Adını sistem hesabından koyar. İmzasız ya da başkasının adıyla yazılamaz.</p>
+    <p>Göndermeden önce içerikten sorumlu olduğun ve adının görüneceği hatırlatılır. Açılışa kadar yazdığını düzenleyebilir veya silebilirsin. Alıcı o geceye kadar hiçbir şey göremez.</p>
+    <p class="tn-git"><a href="uygulama.html#/yaz">Mesaj yazmayı demoda dene</a></p>
+  </div>
+  <figure class="tn-kesit tn-yaz">
+    <div class="tn-kagit defter">
+      <p class="tn-kime">Kime: <b>Nil Ersoy</b>, 12-B</p>
+      <p class="tn-elyazi">O şiiri senden güzel kimse okuyamazdı.</p>
+      <p class="tn-imza">Mira Solmaz, 12-A</p>
+      <span class="tn-cizim" data-cizim="sahne"></span>
+    </div>
+    <div class="tn-yaz-alt"><span class="tn-isaret">Adımın görüneceğini biliyorum</span><span class="tn-sahte">Mesajı gönder</span></div>
+    <figcaption>Yazma ekranından kesit. Demoda fotoğraf yerine hazır çizimler var.</figcaption>
+  </figure>
+</section>
+
+<section class="tn-gece" aria-labelledby="tn-h3">
+  <div class="tn-ufuk" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="tn-gece-ic">
+    <div class="tn-gece-yazi">
+      <h2 id="tn-h3">Gece yarısı açılır</h2>
+      <p class="tn-saat" aria-hidden="true"><span id="tn-dk">00.00</span><span id="tn-sn"></span></p>
+      <p class="tn-vakit">12 Haziran 2027, mezuniyet gecesi</p>
+      <p>Geri sayım biter. Yazma kapanır, herkesin kişisel kitabı aynı anda açılır. Saati okulun sunucusu tutar. Telefonun saatini ileri almak kilidi açmaz.</p>
+      <p class="tn-git"><a href="uygulama.html?sahne=sondakika#/acilis">Açılış gecesini demoda izle</a></p>
+      <div id="tn-oynat"></div>
+    </div>
+    <figure class="tn-kitap-gece" id="tn-gecekitap">
+      <div class="tn-ic-sayfa defter">
+        <p class="tn-elyazi">Sahneye çıkmadan önce elimi tutmasaydın o şiiri okuyamazdım. Teşekkür ederim.</p>
+        <p class="tn-imza">Nil Ersoy, 12-B</p>
+      </div>
+      <div class="tn-on-kapak" aria-hidden="true"><span class="etiket">Mira Solmaz<br>12-A<br><small>00.00'da açılır</small></span></div>
+      <figcaption class="sr">Mira'nın kitabı. Gece yarısı açılınca ilk sayfada Nil'in mesajı görünür.</figcaption>
+    </figure>
+  </div>
+  <div class="tn-ufuk tn-safak" aria-hidden="true"><i></i><i></i><i></i></div>
+</section>
+
+<section class="tn-adim tn-a4" aria-labelledby="tn-h4">
+  <div class="tn-metin">
+    <h2 id="tn-h4">30 gün okunur</h2>
+    <p class="tn-vakit">12 Haziran'dan 12 Temmuz'a</p>
+    <p>Yalnızca kendi kitabını okursun. Her sayfada yazanın adı ve sınıfı durur. Sayfaları kaydırarak, klavyeyle ya da animasyonsuz çevirebilirsin. Baskıya uygun PDF'ini indirirsin, çünkü kitap burada kalmayacak.</p>
+    <p class="tn-git"><a href="uygulama.html?sahne=acik1#/kitap">Kitabı demoda aç</a></p>
+  </div>
+  <figure class="tn-acik-kitap" id="tn-kitap">
+    <div class="tn-yapraklar">
+      <div class="tn-sayfa defter"><p class="tn-kimden">Deniz Kaya, 12-A</p><p class="tn-elyazi">Mira, ilk gün yanlış sınıfa girip benim yanıma oturmuştun. İyi ki yanlış girmişsin.</p><span class="tn-cizim" data-cizim="tahta"></span></div>
+      <div class="tn-sayfa defter"><p class="tn-kimden">Lara Güneş, 12-D</p><p class="tn-elyazi">Bahçedeki bankta çok oturduk, az konuştuk. En sevdiğim tarafı da buydu.</p><span class="tn-cizim" data-cizim="bahce"></span></div>
+      <div class="tn-sayfa defter"><p class="tn-kimden">Çınar Öztürk, 12-C</p><p class="tn-elyazi">Basket maçında tribünden en yüksek sesle bağıran sendin. Kaybettik ama sesin hâlâ kulağımda.</p><span class="tn-cizim" data-cizim="top"></span></div>
+      <div class="tn-sayfa defter"><p class="tn-kimden">Kerem Doğu, 12-B</p><p class="tn-elyazi">Seninle çok konuşamadık ama koridorda her sabah günaydın diyen tek kişiydin.</p></div>
+    </div>
+    <div class="tn-cevir" id="tn-cevir"></div>
+    <figcaption class="sr">Açık kitaptan kurgusal sayfalar</figcaption>
+  </figure>
+  <div class="tn-takvim">
+    <ol class="kareli" aria-label="30 günlük okuma süresi">
+      <li class="tn-ilk">1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>10</li>
+      <li>11</li><li>12</li><li>13</li><li>14</li><li>15</li><li>16</li><li>17</li><li>18</li><li>19</li><li>20</li>
+      <li>21</li><li>22</li><li class="tn-uyari">23</li><li>24</li><li>25</li><li>26</li><li>27</li><li>28</li><li class="tn-uyari">29</li><li class="tn-son">30</li>
+    </ol>
+    <ul>
+      <li><b>1. gün:</b> kitap açık, PDF indirilebilir.</li>
+      <li><b>23. gün:</b> son 7 gün uyarısı.</li>
+      <li><b>29. gün:</b> son 24 saat uyarısı.</li>
+      <li><b>30. gün dolunca:</b> erişim kapanır, imha başlar.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="tn-adim tn-a5" aria-labelledby="tn-h5">
+  <div class="tn-bos defter">
+    <h2 id="tn-h5">Silinir, gelenek kalır</h2>
+    <p class="tn-vakit">12 Temmuz 2027, 00.00</p>
+    <p>Dönemin hesapları, mesajları, fotoğrafları, PDF'leri ve giriş kodları imha edilir. Kitaplar sunucudan gider, indirdiğin kopya sende kalır. Sayfa yine boştur. Bir sonraki dönem yazacak.</p>
+    <p class="tn-git"><a href="uygulama.html?sahne=bitti#/imha">İmha ekranını demoda gör</a></p>
+  </div>
+  <figure class="tn-fis">
+    <h3>Örnek tamamlanmış imha özeti</h3>
+    <dl>
+      <div><dt>Öğrenci hesapları</dt><dd>Silindi</dd></div>
+      <div><dt>Mesajlar</dt><dd>Silindi</dd></div>
+      <div><dt>Fotoğraflar</dt><dd>Silindi</dd></div>
+      <div><dt>PDF'ler ve geçici dosyalar</dt><dd>Silindi</dd></div>
+      <div><dt>Giriş kodları</dt><dd>Silindi</dd></div>
+      <div class="tn-kalan"><dt>Yazılım ve gelenek</dt><dd>Okulda</dd></div>
+    </dl>
+    <figcaption>Özet kişisel veri içermez. <a href="#istisnalar">İstisnaları oku.</a></figcaption>
+  </figure>
+</section>
+</div>
+
+<section class="tn-bolum" id="sorular" aria-labelledby="tn-hs">
+  <h2 id="tn-hs">Okulun soracağı sorular</h2>
+
+  <h3 id="tn-kim">Kim neyi okuyabilir?</h3>
+  <p>Kural basit: kitabı yalnızca sahibi okur. Öğretmen olmak özel mesajları okuma yetkisi vermez.</p>
+  <table class="tn-roller" role="table" aria-labelledby="tn-kim">
+    <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Ne</th><th role="columnheader" scope="col">Öğrenci</th><th role="columnheader" scope="col">Öğretmen</th><th role="columnheader" scope="col">Moderatör</th><th role="columnheader" scope="col">Sistem yöneticisi</th></tr></thead>
+    <tbody role="rowgroup">
+      <tr role="row"><th role="rowheader" scope="row">Kendi yazdığı mesajlar</th><td role="cell" data-rol="Öğrenci" class="tn-var">Okur, açılışa kadar düzenler ve siler</td><td role="cell" data-rol="Öğretmen">Okuyamaz</td><td role="cell" data-rol="Moderatör">Okuyamaz*</td><td role="cell" data-rol="Sistem yöneticisi">Uygulamada okuyamaz</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Kendi kitabı</th><td role="cell" data-rol="Öğrenci" class="tn-var">Açılıştan sonra 30 gün okur</td><td role="cell" data-rol="Öğretmen">Okuyamaz</td><td role="cell" data-rol="Moderatör">Okuyamaz*</td><td role="cell" data-rol="Sistem yöneticisi">Uygulamada okuyamaz</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Başka birinin kitabı</th><td role="cell" data-rol="Öğrenci">Okuyamaz</td><td role="cell" data-rol="Öğretmen">Okuyamaz</td><td role="cell" data-rol="Moderatör">Okuyamaz*</td><td role="cell" data-rol="Sistem yöneticisi">Uygulamada okuyamaz</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Şikâyet edilen mesaj</th><td role="cell" data-rol="Öğrenci">Şikâyet eder</td><td role="cell" data-rol="Öğretmen">Okuyamaz</td><td role="cell" data-rol="Moderatör" class="tn-var">Kendisine atananı ve gereken kanıtı görür</td><td role="cell" data-rol="Sistem yöneticisi">Uygulamada okuyamaz</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Sınıf listesi</th><td role="cell" data-rol="Öğrenci" class="tn-var">Yazabileceği kişileri görür</td><td role="cell" data-rol="Öğretmen" class="tn-var">Yönetir, katılım sayılarını görür</td><td role="cell" data-rol="Moderatör">Görevi değil</td><td role="cell" data-rol="Sistem yöneticisi">Görevi değil</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Giriş kodları</th><td role="cell" data-rol="Öğrenci" class="tn-var">Kendi kodunu kullanır</td><td role="cell" data-rol="Öğretmen" class="tn-var">Oluşturur, sıfırlar</td><td role="cell" data-rol="Moderatör">Görevi değil</td><td role="cell" data-rol="Sistem yöneticisi">Görevi değil</td></tr>
+    </tbody>
+  </table>
+  <p class="kucuk">* Mesaj şikâyet edilip kendisine atandıysa yalnızca o mesajı ve gereken kanıtı görür. Sunucuyu işleten kişinin teknik erişimi ayrı yetki ve kayıtla sınırlanır. Sistem uçtan uca şifreleme vaat etmez.</p>
+
+  <div class="tn-soru">
+    <h3>İstenmeyen mesaj gelirse?</h3>
+    <div>
+      <p>Alıcı mesajı siler ya da şikâyet ederek siler. Mesaj hemen gizlenir ve PDF'e girmez. 24 saat içinde geri alınabilir, dönem daha erken biterse o ana kadar. Geri almak şikâyeti iptal etmez.</p>
+      <p>Şikâyet otomatik ceza değildir. Moderatör gerekçe yazarak karar verir: içerik kaldırılabilir, uyarı, kısıtlama ya da askıya alma uygulanabilir. İtiraz yolu vardır. Moderatörün kaldırdığı mesaj geri alınamaz.</p>
+      <figure class="tn-diyalog">
+        <p><b>Bu hatırayı silmek istiyor musun?</b></p>
+        <p>24 saat içinde geri alabilirsin.</p>
+        <p class="tn-diyalog-alt"><span class="tn-sahte tn-bosluk">Vazgeç</span><span class="tn-sahte tn-bosluk">Yalnızca sil</span><span class="tn-sahte tn-kirmizi-dugme">Şikâyet et ve sil</span></p>
+        <figcaption>Silme penceresinden kesit</figcaption>
+      </figure>
+      <p class="tn-git"><a href="uygulama.html#/sikayetler">Şikâyet incelemeyi demoda gör</a></p>
+    </div>
+  </div>
+  <div class="tn-soru">
+    <h3>Fotoğraf için kim izin verir?</h3>
+    <div><p>Gönderen, fotoğraftaki kişilerin iznini almakla yükümlüdür ve bu gönderimden önce hatırlatılır. Öğrenci ve veli izni için gereken koşulları okul belirler. İzinsiz fotoğraf başlı başına bir şikâyet nedenidir.</p>
+    <p>Üretim tasarımında dosyanın türü ve boyutu denetlenir, konum gibi gizli bilgiler fotoğraftan temizlenir.</p></div>
+  </div>
+  <div class="tn-soru">
+    <h3>Veri ne zaman silinir?</h3>
+    <div><p>Açılıştan 30 gün sonra öğrenci erişimi ve oturumlar kapanır. Ardından hesaplar, mesajlar, fotoğraflar, PDF'ler, kodlar ve geçici dosyalar imha edilir. Sunucu o sırada kapalıysa iş, açılınca tamamlanır. Önceki dönemin verisi yeni döneme geçmez. Verisini düzelttirmek ya da sildirmek isteyen öğrenci okulun iletişim kanalına yönlendirilir.</p></div>
+  </div>
+  <div class="tn-soru" id="istisnalar">
+    <h3>Hangi istisnalar var?</h3>
+    <div><ul>
+      <li><b>Şikâyet kanıtı ve zorunlu hukuki kayıtlar:</b> gerekçeli, sınırlı erişimli ve süreli tutulur. Süreyi okul belirler.</li>
+      <li><b>Yedekler:</b> şifreli, kısa süreli ve ayrı bir imha takvimiyle saklanır. Kesin süre okul onayı bekliyor.</li>
+      <li><b>İndirilen PDF'ler:</b> öğrencidedir, okul sunucusundan silinemez. İndirirken başkalarının mahremiyeti hatırlatılır.</li>
+      <li><b>Kalabilecek bilgiler:</b> anonim toplu sayılar ve izin vermiş kurucu ekibin adları.</li>
+    </ul>
+    <p>Bu tasarım KVKK uyumunu tek başına garanti etmez. Veri işleme amacı, hukuki dayanak ve aydınlatma metni okulun kararıdır.</p></div>
+  </div>
+</section>
+
+<section class="tn-bolum tn-mimari" id="mimari" aria-labelledby="tn-hm">
+  <h2 id="tn-hm">Teknik mimari</h2>
+  <p>Okul sunucusunda çalışacak modüler monolit. Okulun mevcut verilerinden ayrı bir veritabanı kullanır. Öneridir, altyapı okul onayıyla kesinleşir.</p>
+  <div class="tn-sema">
+    <ol class="tn-zincir" aria-label="İstek yolu">
+      <li><b>Öğrenci / Öğretmen</b>tarayıcı</li><li><b>Nginx + HTTPS</b>giriş kapısı</li><li><b>Next.js</b>arayüz</li><li><b>NestJS API</b>yetki ve saat denetimi</li>
+    </ol>
+    <p class="tn-dal" id="tn-dal">API'nin arkasında</p>
+    <ul class="tn-arka" aria-labelledby="tn-dal"><li><b>PostgreSQL</b>ayrı veritabanı</li><li><b>Özel medya</b>herkese kapalı fotoğraflar</li><li><b>PDF / imha işçisi</b>zamanlı işler</li></ul>
+  </div>
+  <dl class="tn-tanim">
+    <div><dt>Güvenlik</dt><dd>Sunucu tarafı yetkilendirme, kişisel erişim, dönem izolasyonu, güvenli giriş kodları ve fotoğraf kontrolü.</dd></div>
+    <div><dt>Veri yaşam döngüsü</dt><dd>00.00 açılış, 30 gün erişim, otomatik imha. Yedek ve şikâyet istisnaları ayrı sürelerle yönetilir.</dd></div>
+    <div><dt>Kurulum</dt><dd>Docker Compose, HTTPS, ayrı veritabanı, bakım ve güvenlik testleri.</dd></div>
+  </dl>
+</section>
+
+<section class="tn-bolum" id="yol" aria-labelledby="tn-hy">
+  <h2 id="tn-hy">Yol haritası</h2>
+  <ol class="tn-yol">
+    <li class="tn-simdi">Teknik tasarım ve tanıtım prototipi<b>Şu an buradayız</b></li>
+    <li>Okul onayı ve altyapı</li><li>Hesaplar ve dönem yönetimi</li><li>Mesajlar ve zaman kilidi</li><li>Kitap ve moderasyon</li><li>PDF ve otomatik imha</li><li>Test, pilot ve teslim</li>
+  </ol>
+  <p class="soluk">Süre tahmini, altyapı ve ekip kapasitesi belli olunca yapılacak.</p>
+</section>
+
+<section class="tn-durum" id="durum" aria-labelledby="tn-hd">
+  <div>
+    <h2 id="tn-hd">Bugün elimizde ne var?</h2>
+    <p><b>Bu bir ön yüz prototipidir. Üretim uygulaması henüz geliştirilmedi.</b></p>
+    <p>Ekranları gezebilir, zamanı ileri alabilir, mesaj yazıp silebilirsin. Hepsi kendi tarayıcında olur ve sayfayı yenileyince sıfırlanır. Gerçek hesap, sunucu, veritabanı ya da güvenlik denetimi yoktur. Demoya gerçek kişi bilgisi yazma.</p>
+    <p>Bu sayfada anlatılan güvenlik ve imha kuralları üretim uygulamasının hedefidir.</p>
+    <div class="tn-dugmeler"><a class="dugme" href="uygulama.html#/giris">Demoyu öğrenci olarak aç</a><a class="dugme ikincil" href="uygulama.html#/panel">Demoyu öğretmen olarak aç</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="tn-alt">
+  <p class="tn-slogan">Hatıralar sizde, gelenek okulda kalır.</p>
+  <p>Kurucu ekip bilgileri, okulun onayı ve adı yazılacak kişilerin izniyle eklenecek.</p>
+</footer>
+<script src="assets/js/cizimler.js"></script>
+<script src="assets/js/tanitim.js"></script>
+</body>
+</html>

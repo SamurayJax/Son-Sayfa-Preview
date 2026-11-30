@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Son Sayfa</title>
+<link rel="stylesheet" href="assets/css/temel.css">
+<link rel="stylesheet" href="assets/css/ogrenci.css">
+<link rel="stylesheet" href="assets/css/kitap.css">
+<link rel="stylesheet" href="assets/css/panel.css">
+</head>
+<body>
+<div class="demo-serit"><span>Kurgusal demo</span>
+<label>Rol <select id="rolSec"><option value="ogrenci">Öğrenci</option><option value="ogretmen">Öğretmen</option><option value="moderator">Moderatör</option></select></label>
+<label>Zaman <select id="sahneSec"></select></label>
+<a href="index.html">Tanıtıma dön</a></div>
+<header class="ust"><div><strong>Son Sayfa</strong><nav id="menu" aria-label="Ana menü"></nav></div></header>
+<main id="ekran" tabindex="-1"></main>
+<div id="bildirim" role="status"></div>
+<script src="assets/js/cekirdek.js"></script>
+<script src="assets/js/cizimler.js"></script>
+<script src="assets/js/ogrenci.js"></script>
+<script src="assets/js/kitap.js"></script>
+<script src="assets/js/panel.js"></script>
+<script>SonSayfa.baslat();</script>
+</body>
+</html>
